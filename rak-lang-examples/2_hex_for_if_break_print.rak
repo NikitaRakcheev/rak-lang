@@ -1,0 +1,21 @@
+func get_color() {
+    var a, b, c: i32;
+    a = 1;
+    b = 2;
+    c = 1 + 2;
+}
+
+func main() {
+    var x, y: i32;
+    var z: f32;
+    x = 0xFF000000;
+    y = 4;
+    var i: i32;
+    for (i = 0; ; i = i + 1) {
+        if (i == 5) {
+            break;
+        }
+        x = x + 1;
+    }
+    print(x);
+}

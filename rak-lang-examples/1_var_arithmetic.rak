@@ -1,0 +1,7 @@
+func main() {
+    var x, y: i32;
+    var z: i32;
+    x = 5;
+    y = 4;
+    z = x + y;
+}

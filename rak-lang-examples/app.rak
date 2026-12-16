@@ -1,0 +1,78 @@
+declare gc_color, gc_max_iterations, gc_i: i32;
+
+func get_color() {
+    if (gc_i == gc_max_iterations) {
+        gc_color = 0xFF000000;
+    } else {
+        gc_color = 0xFFFFFFFF;
+    }
+}
+
+func main() {
+    var x_min, x_max, y_min, y_max: f32;
+    var dx, dy, scale: f32;
+    var width, height, MAX_ITERATIONS: i32;
+    var center_x, center_y: f32;
+    var zoom: f32;
+    var py, px, i: i32;
+    var x, y: f32;
+    var c_r, c_im, z_r, z_im: f32;
+    var z_r_new, z_im_new, zz: f32;
+    var color: i32;
+
+    x_min = -2.5;
+    x_max = 1.0;
+    y_min = -1.0;
+    y_max = 1.0;
+    dx = x_max - x_min;
+    dy = y_max - y_min;
+
+    width = 1536;
+    height = 768;
+    MAX_ITERATIONS = 100;
+    scale = (x_max - x_min) / width;
+
+    center_x = -0.743643887;
+    center_y = 0.131825904;
+
+    for (zoom = 1.0; zoom < 10000.0; zoom = zoom * 1.5) {
+        for (py = 0; py < height; py = py + 1) {
+            for (px = 0; px < width; px = px + 1) {
+                x = center_x + (px - width / 2.0) * scale / zoom;
+                y = center_y + (py - height / 2.0) * scale / zoom;
+
+                c_r = x;
+                c_im = y;
+                z_r = 0.0;
+                z_im = 0.0;
+
+                for (i = 0; i < MAX_ITERATIONS; i = i + 1) {
+                    z_r_new = z_r * z_r - z_im * z_im + c_r;
+                    z_im_new = 2.0 * z_r * z_im + c_im;
+
+                    z_r = z_r_new;
+                    z_im = z_im_new;
+
+                    zz = z_r * z_r + z_im * z_im;
+                    if (zz > 4.0) {
+                        break;
+                    }
+                }
+                gc_i = i;
+                gc_max_iterations = MAX_ITERATIONS;
+                get_color();
+                color = gc_color;
+                //if (i == MAX_ITERATIONS) {
+                //    color = 0xFF000000;
+                //} else {
+                //    color = 0xFFFFFFFF;
+                //}
+                put_pixel(px, py, color);
+            }
+        }
+        flush();
+    }
+}
+
+func other() {
+}
